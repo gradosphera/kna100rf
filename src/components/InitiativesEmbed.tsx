@@ -1,0 +1,69 @@
+import { ExternalLink, MessageSquare } from 'lucide-react';
+import { SITE_CONFIG } from '../data/forumData';
+
+export default function InitiativesEmbed() {
+  const embedUrl = `${import.meta.env.VITE_IDEAS_EMBED_URL || SITE_CONFIG.ideasEmbedUrl}?embed=true`;
+  const directUrl = import.meta.env.VITE_IDEAS_DIRECT_URL || SITE_CONFIG.ideasDirectUrl;
+  const forumUrl = SITE_CONFIG.forumUrl;
+
+  return (
+    <section id="initiatives" className="py-16 px-4 bg-slate-50 border-y border-slate-200">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+            Банк инициатив
+          </h2>
+          <p className="text-slate-600 max-w-3xl text-base sm:text-lg">
+            Сбор инициатив и живая лента предложений.
+            Заполните форму за 3 шага: выберите направление, опишите суть предложения, локацию и
+            ожидаемый результат к 100-летию города.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-4">
+            <a
+              href={directUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" />
+              Открыть на весь экран
+            </a>
+            <a
+              href={forumUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors"
+            >
+              <MessageSquare className="w-4 h-4 text-brand-700" />
+              Обсудить на форуме
+            </a>
+          </div>
+        </div>
+
+        {/* iframe с скелетоном загрузки */}
+        <div className="relative rounded-xl overflow-hidden shadow-soft border border-slate-200 bg-white">
+          <div
+            id="initiatives-skeleton"
+            className="absolute inset-0 bg-slate-100 animate-pulse flex items-center justify-center z-10"
+          >
+            <div className="text-center">
+              <div className="w-10 h-10 border-4 border-brand-200 border-t-brand-700 rounded-full animate-spin mx-auto mb-3" />
+              <p className="text-sm text-slate-500">Загрузка формы…</p>
+            </div>
+          </div>
+          <iframe
+            id="initiatives-iframe"
+            src={embedUrl}
+            title="Форма сбора инициатив Вызов 100-летия"
+            className="w-full min-h-[780px] border-0"
+            loading="lazy"
+            onLoad={() => {
+              const skeleton = document.getElementById('initiatives-skeleton');
+              if (skeleton) skeleton.style.display = 'none';
+            }}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

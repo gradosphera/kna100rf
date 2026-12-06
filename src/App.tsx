@@ -1,0 +1,23 @@
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import TracksSection from './components/TracksSection';
+import InitiativesEmbed from './components/InitiativesEmbed';
+import ProgramSection from './components/ProgramSection';
+import DocumentsSection from './components/DocumentsSection';
+import Footer from './components/Footer';
+
+export default function App() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-1">
+        <Hero />
+        <TracksSection />
+        <InitiativesEmbed />
+        <ProgramSection />
+        <DocumentsSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
