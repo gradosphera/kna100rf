@@ -72,6 +72,23 @@ export default function Footer() {
               </a>
             </div>
           </div>
+
+          {/* Разработчик */}
+          <div>
+            <h3 className="font-bold text-white text-lg mb-2">
+              Разработка
+            </h3>
+            <div className="flex items-center gap-3 mb-2">
+              <img
+                src="https://raw.githubusercontent.com/gradosphera/wallet/refs/heads/master/src/assets/logo.svg"
+                alt="Градосфера"
+                className="w-8 h-8"
+              />
+              <p className="text-sm text-slate-400 leading-relaxed">
+                Сайт создан и поддерживается КГОО Градосфера
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Нижняя строка */}
