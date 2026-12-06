@@ -50,7 +50,7 @@ export default function Navbar() {
         {/* Десктопные кнопки */}
         <div className="hidden md:flex items-center gap-2">
           <a
-            href={SITE_CONFIG.forumUrl}
+            href="https://www.pravdakms.ru/c/kna-gorod-federalnogo-znacheniya/forum-vyzov-100-letiya/11"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
@@ -98,7 +98,7 @@ export default function Navbar() {
             ))}
             <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-slate-200">
               <a
-                href={SITE_CONFIG.forumUrl}
+                href="https://www.pravdakms.ru/c/kna-gorod-federalnogo-znacheniya/forum-vyzov-100-letiya/11"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"

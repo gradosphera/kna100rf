@@ -38,7 +38,7 @@ export default function ProgramSection() {
                     style={{ borderColor: isKey ? '#2563eb' : '#e2e8f0' }}
                   />
 
-                  <time className={`text-sm font-semibold sm:w-32 shrink-0 ${
+                  <time className={`text-sm font-semibold sm:w-32 shrink-0 sm:pl-4 ${
                     isKey ? 'text-brand-700' : 'text-brand-700'
                   }`}>
                     {item.time}

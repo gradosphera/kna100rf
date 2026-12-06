@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '../data/forumData';
 export default function InitiativesEmbed() {
   const embedUrl = `${import.meta.env.VITE_IDEAS_EMBED_URL || SITE_CONFIG.ideasEmbedUrl}?embed=true`;
   const directUrl = import.meta.env.VITE_IDEAS_DIRECT_URL || SITE_CONFIG.ideasDirectUrl;
-  const forumUrl = SITE_CONFIG.forumUrl;
+  const forumUrl = "https://www.pravdakms.ru/c/kna-gorod-federalnogo-znacheniya/forum-vyzov-100-letiya/11";
 
   return (
     <section id="initiatives" className="py-16 px-4 bg-slate-50 border-y border-slate-200">

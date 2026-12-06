@@ -44,13 +44,13 @@ export default function Footer() {
             </h3>
             <div className="space-y-2">
               <a
-                href={SITE_CONFIG.forumUrl}
+                href="https://www.pravdakms.ru/c/kna-gorod-federalnogo-znacheniya/forum-vyzov-100-letiya/11"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1.5 text-sm text-brand-400 hover:text-brand-300 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                Форум
+                Форум на PravdaKMS
               </a>
               <a
                 href={SITE_CONFIG.ideasDirectUrl}
@@ -62,7 +62,7 @@ export default function Footer() {
                 Банк инициатив
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/gradosphera/kna100rf"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1.5 text-sm text-brand-400 hover:text-brand-300 transition-colors"
