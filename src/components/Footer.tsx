@@ -8,9 +8,16 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
           {/* О проекте */}
           <div>
-            <h3 className="font-bold text-white text-lg mb-2">
-              КНА100.РФ — Вызов 100-летия
-            </h3>
+            <div className="flex items-center gap-2.5 mb-3">
+              <img
+                src="/assets/logo-100let-sm.svg"
+                alt="КНА100"
+                className="w-8 h-8 object-contain"
+              />
+              <h3 className="font-bold text-white text-lg">
+                КНА100.РФ — Вызов 100-летия
+              </h3>
+            </div>
             <p className="text-sm text-slate-400 leading-relaxed">
               Общественная инициативная кампания по подготовке к празднованию в 2032 году 100-летия
               основания города Комсомольска-на-Амуре.

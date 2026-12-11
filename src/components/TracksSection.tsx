@@ -10,6 +10,11 @@ import {
 } from 'lucide-react';
 import { TRACKS, ROADMAP_STEPS, TrackOption } from '../data/forumData';
 import TrackModal from './TrackModal';
+import SectionTitle from './SectionTitle';
+import Section from './Section';
+import Card from './Card';
+import Badge from './Badge';
+import { platformIcons, PlatformKey } from './PlatformIcons';
 
 const trackIconMap: Record<string, { icon: React.ReactNode; color: string }> = {
   routes: {
@@ -30,6 +35,14 @@ const trackIconMap: Record<string, { icon: React.ReactNode; color: string }> = {
   },
 };
 
+// Маппинг track.id → platformKey для цветных иконок
+const trackPlatformMap: Record<string, PlatformKey> = {
+  routes: 'nature',
+  landscaping: 'city',
+  events: 'community',
+  info_policy: 'ideas',
+};
+
 export default function TracksSection() {
   const [selectedTrack, setSelectedTrack] = useState<TrackOption | null>(null);
 
@@ -48,28 +61,18 @@ export default function TracksSection() {
   return (
     <>
       {/* О кампании и Дорожная карта */}
-      <section id="about" className="py-16 px-4 max-w-6xl mx-auto">
-        <div className="mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-            Место форума в подготовке к 100-летию города
-          </h2>
-          <p className="text-slate-600 max-w-3xl text-base sm:text-lg">
-            Форум объединяет ветеранов, семьи, молодёжь, ТОСы, культурные, спортивные и предпринимательские
-            сообщества для формирования единого общественного запроса к юбилею города в 2032 году.
-          </p>
-        </div>
+      <Section id="about" variant="alt">
+        <SectionTitle
+          title="Место форума в подготовке к 100-летию города"
+          subtitle="Форум объединяет ветеранов, семьи, молодёжь, ТОСы, культурные, спортивные и предпринимательские сообщества для формирования единого общественного запроса к юбилею города в 2032 году."
+          align="left"
+          accentColor="brand"
+        />
 
         {/* Bento-сетка 4 этапов */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {ROADMAP_STEPS.map((step, idx) => (
-            <div
-              key={idx}
-              className={`relative p-5 rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 ${
-                step.active
-                  ? 'bg-white border-brand-200 shadow-soft'
-                  : 'bg-slate-50/80 border-slate-200 hover:border-slate-300'
-              }`}
-            >
+            <Card key={idx} hover={false} className="relative">
               {/* Номер шага */}
               <div className="absolute -top-3 -right-3 w-7 h-7 rounded-full bg-brand-700 text-white text-xs font-bold flex items-center justify-center shadow-soft">
                 {idx + 1}
@@ -79,7 +82,7 @@ export default function TracksSection() {
               </div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">{step.title}</h3>
               <p className="text-sm text-slate-600 leading-relaxed">{step.description}</p>
-            </div>
+            </Card>
           ))}
         </div>
 
@@ -93,80 +96,73 @@ export default function TracksSection() {
             и Правительство Хабаровского края для рассмотрения в установленном порядке.
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* 4 тематические площадки */}
-      <section id="tracks" className="py-16 px-4 bg-white border-y border-slate-200">
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-              Четыре тематические площадки
-            </h2>
-            <p className="text-slate-600 max-w-3xl">
-              Выберите направление, чтобы посмотреть вопросы для обсуждения, обязательный итоговый продукт
-              секции и направить своё предложение.
-            </p>
-          </div>
+      <Section id="tracks" variant="default">
+        <SectionTitle
+          title="Четыре тематические площадки"
+          subtitle="Выберите направление, чтобы посмотреть вопросы для обсуждения, обязательный итоговый продукт секции и направить своё предложение."
+          accentColor="ember"
+        />
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {TRACKS.map((track) => {
-              const iconData = trackIconMap[track.id] || { icon: null, color: 'bg-slate-100 text-slate-700' };
-              return (
-                <div
-                  key={track.id}
-                  className="flex flex-col justify-between p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:border-brand-300 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
-                >
+        <div className="grid md:grid-cols-2 gap-6">
+          {TRACKS.map((track) => {
+            const iconData = trackIconMap[track.id] || { icon: null, color: 'bg-slate-100 text-slate-700' };
+            const platformKey = trackPlatformMap[track.id];
+            const platformStyle = platformKey ? platformIcons[platformKey] : null;
+            const IconComponent = platformStyle?.icon || null;
+
+            return (
+              <Card key={track.id}>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${platformStyle?.bg || 'bg-slate-100'} ${platformStyle?.text || 'text-slate-700'}`}>
+                    {IconComponent ? <IconComponent /> : iconData.icon}
+                  </span>
                   <div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${iconData.color}`}>
-                        {iconData.icon}
-                      </span>
-                      <div>
-                        <h3 className="font-bold text-slate-900 text-lg mb-1">
-                          {track.label}
-                        </h3>
-                        <p className="text-sm text-slate-600">{track.description}</p>
-                      </div>
-                    </div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
-                      Ключевые вопросы площадки:
-                    </p>
-                    <ul className="list-disc list-inside space-y-1 mb-3 text-sm text-slate-700">
-                      {track.questions.slice(0, 3).map((q, i) => (
-                        <li key={i}>{q}</li>
-                      ))}
-                      {track.questions.length > 3 && (
-                        <li className="text-slate-500 italic">
-                          + ещё {track.questions.length - 3} вопроса
-                        </li>
-                      )}
-                    </ul>
-                    <p className="text-sm text-slate-600 mb-4">
-                      <strong>Итог площадки:</strong> {track.expectedResult}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    <button
-                      onClick={() => handleProposeIdea(track.id)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors"
-                    >
-                      <Lightbulb className="w-4 h-4" />
-                      Предложить идею
-                    </button>
-                    <button
-                      onClick={() => setSelectedTrack(track)}
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/70 transition-colors"
-                    >
-                      Все вопросы ({track.questions.length})
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
+                    <h3 className="font-bold text-slate-900 text-lg mb-1">
+                      {track.label}
+                    </h3>
+                    <p className="text-sm text-slate-600">{track.description}</p>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+                  Ключевые вопросы площадки:
+                </p>
+                <ul className="list-disc list-inside space-y-1 mb-3 text-sm text-slate-700">
+                  {track.questions.slice(0, 3).map((q, i) => (
+                    <li key={i}>{q}</li>
+                  ))}
+                  {track.questions.length > 3 && (
+                    <li className="text-slate-500 italic">
+                      + ещё {track.questions.length - 3} вопроса
+                    </li>
+                  )}
+                </ul>
+                <p className="text-sm text-slate-600 mb-4">
+                  <strong>Итог площадки:</strong> {track.expectedResult}
+                </p>
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  <button
+                    onClick={() => handleProposeIdea(track.id)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors"
+                  >
+                    <Lightbulb className="w-4 h-4" />
+                    Предложить идею
+                  </button>
+                  <button
+                    onClick={() => setSelectedTrack(track)}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/70 transition-colors"
+                  >
+                    Все вопросы ({track.questions.length})
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </Card>
+            );
+          })}
         </div>
-      </section>
+      </Section>
 
       {/* Модальное окно */}
       {selectedTrack && (

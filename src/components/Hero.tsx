@@ -15,7 +15,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative bg-gradient-to-br from-[#0B132B] via-brand-950 to-[#0B132B] text-white py-16 sm:py-24 px-4 overflow-hidden">
+    <section className="relative bg-gradient-to-br from-[#0B132B] via-brand-950 to-forest-950 text-white py-16 sm:py-24 px-4 overflow-hidden">
       {/* Фоновая сетка-чертёж */}
       <div
         className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -25,9 +25,13 @@ export default function Hero() {
           backgroundSize: '60px 60px',
         }}
       />
-      {/* Градиентные пятна */}
+      {/* Градиентные пятна с новыми цветами */}
       <div className="absolute top-10 left-10 w-72 h-72 bg-brand-600/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-brand-800/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-forest-800/20 rounded-full blur-3xl pointer-events-none" />
+      {/* Водяной знак «100» */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[280px] sm:text-[400px] font-extrabold text-white/[0.02] pointer-events-none select-none leading-none">
+        100
+      </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Бейдж */}

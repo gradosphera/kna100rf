@@ -23,9 +23,11 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Логотип */}
         <a href="#" className="flex items-center gap-2.5 font-bold text-slate-900">
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-700 text-white text-sm font-extrabold">
-            100
-          </span>
+          <img
+            src="/assets/logo-100let-sm.svg"
+            alt="КНА100"
+            className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+          />
           <div className="leading-tight">
             <div className="text-sm sm:text-base">КНА100.РФ</div>
             <div className="text-[11px] font-normal text-slate-500 hidden sm:block">

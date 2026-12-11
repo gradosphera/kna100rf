@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ChallengeBanner from './components/ChallengeBanner';
 import TracksSection from './components/TracksSection';
 import InitiativesEmbed from './components/InitiativesEmbed';
 import ProgramSection from './components/ProgramSection';
@@ -12,6 +13,7 @@ export default function App() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <ChallengeBanner />
         <TracksSection />
         <InitiativesEmbed />
         <ProgramSection />

@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#2563EB"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Manrope, Inter, system-ui, sans-serif" font-weight="800" font-size="28" fill="white">100</text>
+  <rect width="64" height="64" rx="12" fill="#0B132B"/>
+  <circle cx="32" cy="26" r="10" fill="url(#grad1)"/>
+  <path d="M22 44 Q32 36 42 44" stroke="url(#grad2)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <text x="32" y="52" text-anchor="middle" font-family="Manrope, Inter, system-ui, sans-serif" font-weight="800" font-size="10" fill="white">КНА</text>
+  <defs>
+    <linearGradient id="grad1" x1="22" y1="16" x2="42" y2="36">
+      <stop offset="0%" stop-color="#ef7f1a"/>
+      <stop offset="100%" stop-color="#64932f"/>
+    </linearGradient>
+    <linearGradient id="grad2" x1="22" y1="44" x2="42" y2="44">
+      <stop offset="0%" stop-color="#64932f"/>
+      <stop offset="100%" stop-color="#ef7f1a"/>
+    </linearGradient>
+  </defs>
 </svg>
