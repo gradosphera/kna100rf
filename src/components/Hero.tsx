@@ -4,8 +4,9 @@ import {
   MapPin,
   Clock,
   ExternalLink,
-  Users,
   Lightbulb,
+  FileCheck,
+  MessageSquare,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/forumData';
 
@@ -36,8 +37,8 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Бейдж */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-200 text-xs sm:text-sm font-medium mb-6 animate-fade-in">
-          <Calendar className="w-4 h-4" />
-          <span>Слёт городских сообществ · {SITE_CONFIG.eventDateText}</span>
+          <FileCheck className="w-4 h-4" />
+          <span>Итоги слёта 11 декабря 2026 · Продолжаем сбор идей к 2032 году</span>
         </div>
 
         {/* H1 */}
@@ -47,53 +48,52 @@ export default function Hero() {
 
         {/* Подзаголовок */}
         <p className="text-base sm:text-xl text-slate-300 max-w-2xl mb-8 leading-relaxed animate-slide-up-delay">
-          Открытая общественная площадка для диалога жителей разных поколений,
-          городских сообществ, организаций и инициативных групп о будущем города.
+          Слёт городских сообществ состоялся. Итоговая декларация по секции
+          «Информационная политика» опубликована. Сбор предложений жителей
+          продолжается для пополнения Свода инициатив.
         </p>
 
         {/* CTA-кнопки */}
         <div className="flex flex-col sm:flex-row gap-3.5 mb-10 animate-slide-up-delay">
-          {isRegistrationOpen ? (
-            <a
-              href={SITE_CONFIG.registrationUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-base shadow-brand-lg transition-all hover:-translate-y-0.5"
-            >
-              <Users className="w-5 h-5" />
-              <span>Зарегистрироваться на слёт (до 5 декабря)</span>
-              <ExternalLink className="w-4 h-4 opacity-80" />
-            </a>
-          ) : (
-            <a
-              href="#initiatives"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-base shadow-brand-lg transition-all hover:-translate-y-0.5"
-            >
-              <Lightbulb className="w-5 h-5" />
-              <span>Подать инициативу в Свод онлайн</span>
-            </a>
-          )}
+          <a
+            href="#initiatives"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-base shadow-brand-lg transition-all hover:-translate-y-0.5"
+          >
+            <Lightbulb className="w-5 h-5" />
+            <span>Предложить идею к 100-летию</span>
+          </a>
 
           <a
-            href="#program"
+            href="#results"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-base shadow-soft transition-all hover:-translate-y-0.5"
+          >
+            <FileCheck className="w-5 h-5" />
+            <span>Итоги площадок слёта</span>
+          </a>
+
+          <a
+            href={SITE_CONFIG.forumDiscussionUrl}
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-all hover:-translate-y-0.5"
           >
-            <Calendar className="w-5 h-5 text-accent-400" />
-            <span>Смотреть программу слёта</span>
+            <MessageSquare className="w-5 h-5 text-accent-400" />
+            <span>Обсудить на форуме</span>
+            <ExternalLink className="w-4 h-4 opacity-60" />
           </a>
         </div>
 
         {/* Инфо-строка */}
         <div className="flex flex-wrap items-center gap-6 text-sm text-slate-300 pt-6 border-t border-white/10">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-brand-400 shrink-0" />
-            <span>
-              {SITE_CONFIG.eventVenue} ({SITE_CONFIG.eventAddress})
-            </span>
+            <Calendar className="w-4 h-4 text-brand-400 shrink-0" />
+            <span>Состоялось 11 декабря 2026</span>
           </div>
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-brand-400 shrink-0" />
-            <span>Регистрация с 09:30</span>
+            <MapPin className="w-4 h-4 text-brand-400 shrink-0" />
+            <span>
+              {SITE_CONFIG.eventVenue}
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-brand-400 font-medium">Справки:</span>

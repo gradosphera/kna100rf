@@ -1,69 +1,91 @@
-import { FileText, Link2, Calendar } from 'lucide-react';
+import { FileText, Calendar, Link2 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/forumData';
 import SectionTitle from './SectionTitle';
 import Section from './Section';
-import Card from './Card';
+import Badge from './Badge';
 
 export default function DocumentsSection() {
   return (
     <Section id="documents" variant="default">
       <SectionTitle
-        title="Официальные документы и итоги"
-        subtitle="Нормативная база форума и пополняемый архив материалов. Итоговый Свод инициатив и Резолюция будут опубликованы здесь до 22 декабря 2026 года."
+        title="Официальные документы и материалы"
+        subtitle="Итоговая декларация, положение о форуме и пополняемый архив материалов."
         align="left"
         accentColor="violet"
       />
 
       <ul className="space-y-4">
-        {/* Положение о форуме */}
+        {/* 1. Итоговая декларация */}
         <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-brand-200 hover:shadow-soft transition-all">
           <div className="p-2 rounded-lg bg-red-50">
             <FileText className="w-5 h-5 text-red-600 shrink-0" />
           </div>
-          <div>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <a
+                href={SITE_CONFIG.declarationPdfUrl}
+                className="font-semibold text-brand-700 hover:text-brand-800 transition-colors"
+              >
+                Итоговая декларация секции «Информационная политика» (PDF)
+              </a>
+              <Badge variant="brand" size="sm">Новое · 14.12.2026</Badge>
+            </div>
+            <p className="text-sm text-slate-600">
+              Декларация с ключевыми тезисами, проектными инициативами и дополнениями
+            </p>
+          </div>
+        </li>
+
+        {/* 2. Положение о форуме */}
+        <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-brand-200 hover:shadow-soft transition-all">
+          <div className="p-2 rounded-lg bg-red-50">
+            <FileText className="w-5 h-5 text-red-600 shrink-0" />
+          </div>
+          <div className="flex-1">
             <a
               href={SITE_CONFIG.polozheniePdfUrl}
               className="font-semibold text-brand-700 hover:text-brand-800 transition-colors"
             >
-              Положение о форуме (PDF)
+              Положение о форуме и Программа слёта (PDF)
             </a>
             <p className="text-sm text-slate-600 mt-1">
-              Утверждённый регламент, программа и форма фиксации инициатив (Приложения 1–3)
+              Утверждённый регламент, программа и форма фиксации инициатив (Приложения 1–3). Программа слёта входит в Приложение 1.
             </p>
           </div>
         </li>
 
-        {/* Анкета регистрации */}
-        <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-brand-200 hover:shadow-soft transition-all">
-          <div className="p-2 rounded-lg bg-blue-50">
-            <Link2 className="w-5 h-5 text-blue-600 shrink-0" />
-          </div>
-          <div>
-            <a
-              href={SITE_CONFIG.registrationUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold text-brand-700 hover:text-brand-800 transition-colors"
-            >
-              Анкета регистрации участника
-            </a>
-            <p className="text-sm text-slate-600 mt-1">
-              Предварительная регистрация через Яндекс.Формы открыта до 5 декабря 2026 года
-            </p>
-          </div>
-        </li>
-
-        {/* Свод инициатив — заглушка */}
-        <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200">
+        {/* 3. Итоговые материалы площадок */}
+        <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 opacity-70">
           <div className="p-2 rounded-lg bg-amber-50">
             <Calendar className="w-5 h-5 text-amber-600 shrink-0" />
           </div>
-          <div>
-            <p className="font-semibold text-slate-900">
-              Свод инициатив и Резолюция слёта
-            </p>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <p className="font-semibold text-slate-900">
+                Итоговые материалы площадок «Туристические маршруты», «Благоустройство», «События»
+              </p>
+              <Badge variant="default" size="sm">Готовится</Badge>
+            </div>
             <p className="text-sm text-slate-600 mt-1">
-              Публикация ожидается по итогам работы площадок до 22 декабря 2026 года
+              Итоговые протоколы формируются рабочей группой. Ожидаемая дата публикации — до 22 декабря 2026 года.
+            </p>
+          </div>
+        </li>
+
+        {/* 4. Общий Свод инициатив */}
+        <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 opacity-70">
+          <div className="p-2 rounded-lg bg-amber-50">
+            <Link2 className="w-5 h-5 text-blue-600 shrink-0" />
+          </div>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <p className="font-semibold text-slate-900">
+                Общий Свод инициатив
+              </p>
+              <Badge variant="default" size="sm">Готовится</Badge>
+            </div>
+            <p className="text-sm text-slate-600 mt-1">
+              Обобщение всех предложений жителей. Публикация ожидается до 22 декабря 2026 года.
             </p>
           </div>
         </li>

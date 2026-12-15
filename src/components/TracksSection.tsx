@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Info,
   Lightbulb,
+  CheckCircle2,
 } from 'lucide-react';
 import { TRACKS, ROADMAP_STEPS, TrackOption } from '../data/forumData';
 import TrackModal from './TrackModal';
@@ -71,19 +72,48 @@ export default function TracksSection() {
 
         {/* Bento-сетка 4 этапов */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {ROADMAP_STEPS.map((step, idx) => (
-            <Card key={idx} hover={false} className="relative">
-              {/* Номер шага */}
-              <div className="absolute -top-3 -right-3 w-7 h-7 rounded-full bg-brand-700 text-white text-xs font-bold flex items-center justify-center shadow-soft">
-                {idx + 1}
-              </div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-brand-700 mb-2">
-                {step.period}
-              </div>
-              <h3 className="font-bold text-slate-900 text-lg mb-2">{step.title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{step.description}</p>
-            </Card>
-          ))}
+          {ROADMAP_STEPS.map((step, idx) => {
+            const isCompleted = step.completed;
+            const isActive = step.active;
+            const isFuture = !isActive && !isCompleted;
+
+            return (
+              <Card
+                key={idx}
+                hover={false}
+                className={`relative ${
+                  isActive
+                    ? 'ring-2 ring-brand-500 shadow-brand'
+                    : isCompleted
+                    ? 'border-emerald-200'
+                    : isFuture
+                    ? 'opacity-60'
+                    : ''
+                }`}
+              >
+                {/* Номер шага */}
+                <div className="absolute -top-3 -right-3 w-7 h-7 rounded-full bg-brand-700 text-white text-xs font-bold flex items-center justify-center shadow-soft">
+                  {idx + 1}
+                </div>
+
+                {/* Бейдж статуса */}
+                {isCompleted && (
+                  <div className="absolute -top-2 -left-2">
+                    <Badge variant="forest" size="sm">
+                      <CheckCircle2 className="w-3 h-3 mr-0.5" />
+                      Выполнен
+                    </Badge>
+                  </div>
+                )}
+
+                <div className="text-xs font-semibold uppercase tracking-wider text-brand-700 mb-2">
+                  {step.period}
+                </div>
+                <h3 className="font-bold text-slate-900 text-lg mb-2">{step.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{step.description}</p>
+              </Card>
+            );
+          })}
         </div>
 
         {/* Правовой статус */}

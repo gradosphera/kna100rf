@@ -4,7 +4,6 @@ import { SITE_CONFIG } from '../data/forumData';
 export default function InitiativesEmbed() {
   const embedUrl = `${import.meta.env.VITE_IDEAS_EMBED_URL || SITE_CONFIG.ideasEmbedUrl}?embed=true`;
   const directUrl = import.meta.env.VITE_IDEAS_DIRECT_URL || SITE_CONFIG.ideasDirectUrl;
-  const forumUrl = "https://www.pravdakms.ru/c/kna-gorod-federalnogo-znacheniya/forum-vyzov-100-letiya/11";
 
   return (
     <section id="initiatives" className="py-16 px-4 bg-slate-50 border-y border-slate-200">
@@ -14,9 +13,7 @@ export default function InitiativesEmbed() {
             Банк инициатив
           </h2>
           <p className="text-slate-600 max-w-3xl text-base sm:text-lg">
-            Сбор инициатив и живая лента предложений.
-            Заполните форму за 3 шага: выберите направление, опишите суть предложения, локацию и
-            ожидаемый результат к 100-летию города.
+            Сбор предложений от жителей продолжается в режиме POST_FORUM для пополнения Свода инициатив и дальнейшей проработки на форуме.
           </p>
           <div className="flex flex-wrap gap-3 mt-4">
             <a
@@ -29,7 +26,7 @@ export default function InitiativesEmbed() {
               Открыть на весь экран
             </a>
             <a
-              href={forumUrl}
+              href={SITE_CONFIG.forumDiscussionUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors"

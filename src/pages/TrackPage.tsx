@@ -1,0 +1,135 @@
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { ArrowLeft, FileText, Lightbulb, CheckCircle2 } from 'lucide-react';
+import { TRACK_DECLARATIONS, SITE_CONFIG } from '../data/forumData';
+
+export default function TrackPage() {
+  const { trackId } = useParams<{ trackId: string }>();
+  const navigate = useNavigate();
+  const declaration = trackId ? TRACK_DECLARATIONS[trackId] : null;
+
+  if (!declaration) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="text-center px-4">
+          <h1 className="text-2xl font-bold text-slate-900 mb-3">
+            Страница не найдена
+          </h1>
+          <p className="text-slate-600 mb-6">
+            Декларация для этого направления ещё не подготовлена.
+          </p>
+          <button
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Вернуться назад
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const handleProposeIdea = () => {
+    const trackParam = trackId;
+    const el = document.getElementById('initiatives');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+    const iframe = document.getElementById('initiatives-iframe') as HTMLIFrameElement | null;
+    if (iframe) {
+      iframe.src = `${import.meta.env.VITE_IDEAS_EMBED_URL || 'https://идеи.кна100.рф'}/?embed=true&track=${trackParam}`;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      {/* Header */}
+      <div className="bg-gradient-to-br from-[#0B132B] via-brand-950 to-forest-950 text-white py-12 px-4">
+        <div className="max-w-4xl mx-auto">
+          <button
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors mb-6"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Назад на главную
+          </button>
+          <h1 className="text-2xl sm:text-4xl font-bold mb-4">
+            {declaration.title}
+          </h1>
+          {declaration.intro && (
+            <p className="text-slate-300 text-base sm:text-lg max-w-3xl">
+              {declaration.intro}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        {/* Кнопки действий */}
+        <div className="flex flex-wrap gap-3 mb-10">
+          <a
+            href={SITE_CONFIG.declarationPdfUrl}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-colors shadow-soft"
+          >
+            <FileText className="w-4 h-4" />
+            Скачать официальный PDF-документ
+          </a>
+          <button
+            onClick={handleProposeIdea}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors shadow-soft"
+          >
+            <Lightbulb className="w-4 h-4" />
+            Предложить идею
+          </button>
+        </div>
+
+        {/* Разделы декларации */}
+        <div className="space-y-8">
+          {declaration.sections.map((section) => (
+            <div
+              key={section.number}
+              className="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden"
+            >
+              {/* Заголовок раздела */}
+              <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-brand-700 text-white text-sm font-bold flex items-center justify-center">
+                    {section.number}
+                  </div>
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                    {section.title}
+                  </h2>
+                </div>
+              </div>
+
+              {/* Пункты */}
+              <ul className="divide-y divide-slate-100">
+                {section.items.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 px-6 py-4 text-sm sm:text-base text-slate-700 leading-relaxed"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Кнопка внизу */}
+        <div className="mt-12 text-center">
+          <button
+            onClick={handleProposeIdea}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-base transition-colors shadow-brand-lg hover:-translate-y-0.5"
+          >
+            <Lightbulb className="w-5 h-5" />
+            Предложить свою идею
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
