@@ -10,18 +10,29 @@ import DocumentsSection from './components/DocumentsSection';
 import Footer from './components/Footer';
 import TrackPage from './pages/TrackPage';
 
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <ChallengeBanner />
+      <TracksSection />
+      <ResultsSection />
+      <InitiativesEmbed />
+      <ProgramSection />
+      <DocumentsSection />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1">
-        <Hero />
-        <ChallengeBanner />
-        <TracksSection />
-        <ResultsSection />
-        <InitiativesEmbed />
-        <ProgramSection />
-        <DocumentsSection />
+        <Routes>
+          <Route path="/track/:trackId" element={<TrackPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
       </main>
       <Footer />
     </div>
