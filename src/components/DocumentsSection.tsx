@@ -70,7 +70,7 @@ export default function DocumentsSection() {
               >
                 Итоговая декларация секции «Городское благоустройство» (PDF)
               </a>
-              <Badge variant="brand" size="sm">Опубликовано · 14.12.2026</Badge>
+              <Badge variant="brand" size="sm">Опубликовано · 20.12.2026</Badge>
             </div>
             <p className="text-sm text-slate-600">
               Реконструкция парка «Железнодорожников», Дизайн-код города, развитие ТОС, 13 ключевых инициатив
@@ -91,7 +91,7 @@ export default function DocumentsSection() {
               >
                 Итоговая декларация секции «Туристические маршруты» (PDF)
               </a>
-              <Badge variant="brand" size="sm">Опубликовано · 14.12.2026</Badge>
+              <Badge variant="brand" size="sm">Опубликовано · 20.12.2026</Badge>
             </div>
             <p className="text-sm text-slate-600">
               4 туристических маршрута: «Космический рейс», «100 лет на Амуре», фестиваль «100 блюд», «Амурский экспресс»
@@ -130,7 +130,7 @@ export default function DocumentsSection() {
               >
                 Итоговая декларация секции «Городские события» (PDF)
               </a>
-              <Badge variant="brand" size="sm">Опубликовано · 14.12.2026</Badge>
+              <Badge variant="brand" size="sm">Опубликовано · 20.12.2026</Badge>
             </div>
             <p className="text-sm text-slate-600">
               Фестивали «РекиРуки», «ЙкраАрт», «Яблоневый сад», «Комсомол», программа Дня города 2032
