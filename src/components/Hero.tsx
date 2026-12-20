@@ -7,6 +7,7 @@ import {
   Lightbulb,
   FileCheck,
   MessageSquare,
+  Download,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/forumData';
 
@@ -48,9 +49,7 @@ export default function Hero() {
 
         {/* Подзаголовок */}
         <p className="text-base sm:text-xl text-slate-300 max-w-2xl mb-8 leading-relaxed animate-slide-up-delay">
-          Слёт городских сообществ состоялся. Итоговая декларация по секции
-          «Информационная политика» опубликована. Сбор предложений жителей
-          продолжается для пополнения Свода инициатив.
+          Слёт городских сообществ состоялся. Итоговая резолюция и Свод инициатив опубликованы. Сбор предложений жителей продолжается.
         </p>
 
         {/* CTA-кнопки */}
@@ -69,6 +68,14 @@ export default function Hero() {
           >
             <FileCheck className="w-5 h-5" />
             <span>Итоги площадок слёта</span>
+          </a>
+
+          <a
+            href="/docs/svodniy-dokument-vyzov-100-2026.pdf"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-base shadow-soft transition-all hover:-translate-y-0.5"
+          >
+            <Download className="w-5 h-5" />
+            <span>Скачать единый Свод инициатив (PDF)</span>
           </a>
 
           <a

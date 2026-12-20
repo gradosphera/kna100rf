@@ -101,7 +101,15 @@ export default function TracksSection() {
                   <div className="absolute -top-2 -left-2">
                     <Badge variant="forest" size="sm">
                       <CheckCircle2 className="w-3 h-3 mr-0.5" />
-                      Выполнен
+                      Выполнено
+                    </Badge>
+                  </div>
+                )}
+
+                {isActive && (
+                  <div className="absolute -top-2 -left-2">
+                    <Badge variant="brand" size="sm">
+                      В работе · 2027–2032
                     </Badge>
                   </div>
                 )}

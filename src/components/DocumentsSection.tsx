@@ -1,4 +1,4 @@
-import { FileText, Calendar, Link2 } from 'lucide-react';
+import { FileText, Calendar } from 'lucide-react';
 import { SITE_CONFIG } from '../data/forumData';
 import SectionTitle from './SectionTitle';
 import Section from './Section';
@@ -15,7 +15,28 @@ export default function DocumentsSection() {
       />
 
       <ul className="space-y-4">
-        {/* 1. Итоговая декларация — Информационная политика */}
+        {/* 1. Единый сводный документ */}
+        <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-brand-200 hover:shadow-soft transition-all">
+          <div className="p-2 rounded-lg bg-brand-50">
+            <FileText className="w-5 h-5 text-brand-600 shrink-0" />
+          </div>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <a
+                href="/docs/svodniy-dokument-vyzov-100-2026.pdf"
+                className="font-semibold text-brand-700 hover:text-brand-800 transition-colors"
+              >
+                Единый сводный документ: Итоговая резолюция и Свод инициатив жителей (PDF)
+              </a>
+              <Badge variant="brand" size="sm">Итоговый документ · Декабрь 2026</Badge>
+            </div>
+            <p className="text-sm text-slate-600">
+              Объединённый свод решений всех 4 секций слёта и молодёжного форума «Вызов 100-летия» по подготовке к юбилею города в 2032 году.
+            </p>
+          </div>
+        </li>
+
+        {/* 2. Итоговая декларация — Информационная политика */}
         <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-brand-200 hover:shadow-soft transition-all">
           <div className="p-2 rounded-lg bg-red-50">
             <FileText className="w-5 h-5 text-red-600 shrink-0" />
@@ -117,23 +138,6 @@ export default function DocumentsSection() {
           </div>
         </li>
 
-        {/* 4. Общий Свод инициатив */}
-        <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 opacity-70">
-          <div className="p-2 rounded-lg bg-amber-50">
-            <Link2 className="w-5 h-5 text-blue-600 shrink-0" />
-          </div>
-          <div className="flex-1">
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <p className="font-semibold text-slate-900">
-                Общий Свод инициатив
-              </p>
-              <Badge variant="default" size="sm">Готовится</Badge>
-            </div>
-            <p className="text-sm text-slate-600 mt-1">
-              Обобщение всех предложений жителей. Публикация ожидается до 22 декабря 2026 года.
-            </p>
-          </div>
-        </li>
       </ul>
     </Section>
   );
