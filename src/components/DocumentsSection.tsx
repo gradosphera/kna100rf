@@ -57,7 +57,28 @@ export default function DocumentsSection() {
           </div>
         </li>
 
-        {/* 3. Положение о форуме */}
+        {/* 3. Итоговая декларация — Туристические маршруты */}
+        <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-brand-200 hover:shadow-soft transition-all">
+          <div className="p-2 rounded-lg bg-red-50">
+            <FileText className="w-5 h-5 text-red-600 shrink-0" />
+          </div>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <a
+                href="/docs/itogovaya-deklaraciya-turizm-2026.pdf"
+                className="font-semibold text-brand-700 hover:text-brand-800 transition-colors"
+              >
+                Итоговая декларация секции «Туристические маршруты» (PDF)
+              </a>
+              <Badge variant="brand" size="sm">Опубликовано · 14.12.2026</Badge>
+            </div>
+            <p className="text-sm text-slate-600">
+              4 туристических маршрута: «Космический рейс», «100 лет на Амуре», фестиваль «100 блюд», «Амурский экспресс»
+            </p>
+          </div>
+        </li>
+
+        {/* 4. Положение о форуме */}
         <li className="flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-brand-200 hover:shadow-soft transition-all">
           <div className="p-2 rounded-lg bg-red-50">
             <FileText className="w-5 h-5 text-red-600 shrink-0" />
@@ -83,7 +104,7 @@ export default function DocumentsSection() {
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-1">
               <p className="font-semibold text-slate-900">
-                Итоговые материалы площадок «Туристические маршруты», «События»
+                Итоговые материалы площадки «События»
               </p>
               <Badge variant="default" size="sm">Готовится</Badge>
             </div>
