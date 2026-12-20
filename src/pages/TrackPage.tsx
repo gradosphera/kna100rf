@@ -1,11 +1,14 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, FileText, Lightbulb, CheckCircle2 } from 'lucide-react';
-import { TRACK_DECLARATIONS, SITE_CONFIG } from '../data/forumData';
+import { ArrowLeft, FileText, Lightbulb, CheckCircle2, ChevronRight } from 'lucide-react';
+import { TRACK_DECLARATIONS, SITE_CONFIG, RESULTS_CARDS } from '../data/forumData';
 
 export default function TrackPage() {
   const { trackId } = useParams<{ trackId: string }>();
   const navigate = useNavigate();
   const declaration = trackId ? TRACK_DECLARATIONS[trackId] : null;
+  const currentCard = RESULTS_CARDS.find(c => c.trackId === trackId);
+  const publishedDeclarations = RESULTS_CARDS.filter(c => c.status === 'published' && c.declarationUrl);
+  const pdfUrl = currentCard?.pdfUrl || SITE_CONFIG.declarationPdfUrl;
 
   if (!declaration) {
     return (
@@ -61,6 +64,26 @@ export default function TrackPage() {
               {declaration.intro}
             </p>
           )}
+
+          {/* Навигация между опубликованными декларациями */}
+          {publishedDeclarations.length > 1 && (
+            <div className="flex flex-wrap gap-2 mt-6">
+              {publishedDeclarations.map((card) => (
+                <Link
+                  key={card.trackId}
+                  to={card.declarationUrl || '#'}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    card.trackId === trackId
+                      ? 'bg-white/20 text-white'
+                      : 'bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white'
+                  }`}
+                >
+                  <ChevronRight className="w-3 h-3" />
+                  {card.label}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -69,18 +92,18 @@ export default function TrackPage() {
         {/* Кнопки действий */}
         <div className="flex flex-wrap gap-3 mb-10">
           <a
-            href={SITE_CONFIG.declarationPdfUrl}
+            href={pdfUrl}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-colors shadow-soft"
           >
             <FileText className="w-4 h-4" />
-            Скачать официальный PDF-документ
+            Скачать PDF
           </a>
           <button
             onClick={handleProposeIdea}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors shadow-soft"
           >
             <Lightbulb className="w-4 h-4" />
-            Предложить идею
+            Предложить идею в это направление
           </button>
         </div>
 
