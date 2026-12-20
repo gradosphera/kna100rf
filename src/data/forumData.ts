@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
   ideasEmbedUrl: "https://идеи.кна100.рф",
   ideasDirectUrl: "https://идеи.кна100.рф",
   forumUrl: "https://идеи.кна100.рф",
-  forumDiscussionUrl: "https://pravdakms.ru",
+  forumDiscussionUrl: "https://www.pravdakms.ru/c/kna-gorod-federalnogo-znacheniya/forum-vyzov-100-letiya/11",
   polozheniePdfUrl: "/docs/polozhenie-forum-100.pdf",
   declarationPdfUrl: "/docs/itogovaya-deklaraciya-info-politika-2026.pdf",
   resultsSectionId: "results",
