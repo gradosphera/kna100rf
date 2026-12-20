@@ -1,5 +1,5 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, FileText, Lightbulb, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ArrowLeft, FileText, Lightbulb, CheckCircle2, ChevronRight, MessageSquare, ExternalLink } from 'lucide-react';
 import { TRACK_DECLARATIONS, SITE_CONFIG, RESULTS_CARDS } from '../data/forumData';
 
 export default function TrackPage() {
@@ -7,6 +7,7 @@ export default function TrackPage() {
   const navigate = useNavigate();
   const declaration = trackId ? TRACK_DECLARATIONS[trackId] : null;
   const currentCard = RESULTS_CARDS.find(c => c.trackId === trackId);
+  const forumTopicUrl = currentCard?.forumTopicUrl || '';
   const publishedDeclarations = RESULTS_CARDS.filter(c => c.status === 'published' && c.declarationUrl);
   const pdfUrl = currentCard?.pdfUrl || SITE_CONFIG.declarationPdfUrl;
 
@@ -98,6 +99,18 @@ export default function TrackPage() {
             <FileText className="w-4 h-4" />
             Скачать PDF
           </a>
+          {forumTopicUrl && (
+            <a
+              href={forumTopicUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-colors shadow-soft"
+            >
+              <MessageSquare className="w-4 h-4" />
+              Присоединиться к обсуждению на форуме
+              <ExternalLink className="w-4 h-4 opacity-70" />
+            </a>
+          )}
           <button
             onClick={handleProposeIdea}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors shadow-soft"
@@ -151,6 +164,18 @@ export default function TrackPage() {
             <Lightbulb className="w-5 h-5" />
             Предложить свою идею
           </button>
+          {forumTopicUrl && (
+            <a
+              href={forumTopicUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-base transition-colors shadow-soft hover:-translate-y-0.5"
+            >
+              <MessageSquare className="w-5 h-5" />
+              Обсудить на форуме
+              <ExternalLink className="w-4 h-4 opacity-70" />
+            </a>
+          )}
         </div>
       </div>
     </div>

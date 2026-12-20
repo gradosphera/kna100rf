@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FileText, Lightbulb, ChevronRight } from 'lucide-react';
+import { FileText, Lightbulb, ChevronRight, MessageSquare, ExternalLink } from 'lucide-react';
 import { RESULTS_CARDS, ResultCardData } from '../data/forumData';
 import SectionTitle from './SectionTitle';
 import Section from './Section';
@@ -70,6 +70,18 @@ function ResultCard({ card }: ResultCardProps) {
             >
               <FileText className="w-4 h-4" />
               Скачать PDF
+            </a>
+          )}
+          {card.forumTopicUrl && (
+            <a
+              href={card.forumTopicUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors"
+            >
+              <MessageSquare className="w-4 h-4" />
+              Обсудить на форуме
+              <ExternalLink className="w-3.5 h-3.5 opacity-70" />
             </a>
           )}
         </div>

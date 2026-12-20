@@ -5,6 +5,7 @@ export interface TrackOption {
   description: string;
   questions: string[];
   expectedResult: string;
+  forumTopicUrl: string;
 }
 
 export const SITE_CONFIG = {
@@ -13,7 +14,7 @@ export const SITE_CONFIG = {
   ideasEmbedUrl: "https://идеи.кна100.рф",
   ideasDirectUrl: "https://идеи.кна100.рф",
   forumUrl: "https://идеи.кна100.рф",
-  forumDiscussionUrl: "https://xn--100-5cd3cs.xn--p1ai",
+  forumDiscussionUrl: "https://pravdakms.ru",
   polozheniePdfUrl: "/docs/polozhenie-forum-100.pdf",
   declarationPdfUrl: "/docs/itogovaya-deklaraciya-info-politika-2026.pdf",
   resultsSectionId: "results",
@@ -38,6 +39,8 @@ export const TRACKS: TrackOption[] = [
     ],
     expectedResult:
       "Перечень маршрутов к 100-летию с обозначением ключевых точек, кратким описанием идеи маршрута, аудитории и необходимого сопровождения.",
+    forumTopicUrl:
+      "https://www.pravdakms.ru/t/turisticheskie-marshruty-k-100-letiyu-komsomolska-na-amure-itogi-slyota-i-novye-idei/202",
   },
   {
     id: "landscaping",
@@ -54,6 +57,8 @@ export const TRACKS: TrackOption[] = [
     ],
     expectedResult:
       "Перечень объектов и приоритетных улучшений с указанием ожидаемого результата для жителей и мест реализации.",
+    forumTopicUrl:
+      "https://www.pravdakms.ru/t/blagoustrojstvo-goroda-k-100-letiyu-itogi-slyota-proekty-prostranstv-i-novye-idei/203",
   },
   {
     id: "events",
@@ -69,6 +74,8 @@ export const TRACKS: TrackOption[] = [
     ],
     expectedResult:
       "Проект календаря событий на 2027–2032 годы и предложения о ключевых юбилейных мероприятиях.",
+    forumTopicUrl:
+      "https://www.pravdakms.ru/t/sobytiya-k-100-letiyu-komsomolska-na-amure-kalendar-festivalej-2027-2032-i-novye-idei/204",
   },
   {
     id: "info_policy",
@@ -84,6 +91,8 @@ export const TRACKS: TrackOption[] = [
     ],
     expectedResult:
       "Предложения по информационному плану подготовки к 100-летию, каналам коммуникации и механизмам сбора обратной связи от жителей.",
+    forumTopicUrl:
+      "https://www.pravdakms.ru/t/gorodskaya-informaczionnaya-politika-100-letiya-itogi-slyota-brend-goroda-i-novye-idei/205",
   },
 ];
 
@@ -175,6 +184,7 @@ export interface ResultCardData {
   declarationUrl?: string;
   pdfUrl?: string;
   ideaTrackParam?: string;
+  forumTopicUrl?: string;
 }
 
 export const RESULTS_CARDS: ResultCardData[] = [
@@ -197,6 +207,8 @@ export const RESULTS_CARDS: ResultCardData[] = [
     ],
     declarationUrl: "/track/info_policy",
     pdfUrl: "/docs/itogovaya-deklaraciya-info-politika-2026.pdf",
+    forumTopicUrl:
+      "https://www.pravdakms.ru/t/gorodskaya-informaczionnaya-politika-100-letiya-itogi-slyota-brend-goroda-i-novye-idei/205",
   },
   {
     id: "routes",
@@ -213,6 +225,8 @@ export const RESULTS_CARDS: ResultCardData[] = [
     ],
     declarationUrl: "/track/routes",
     pdfUrl: "/docs/itogovaya-deklaraciya-turizm-2026.pdf",
+    forumTopicUrl:
+      "https://www.pravdakms.ru/t/turisticheskie-marshruty-k-100-letiyu-komsomolska-na-amure-itogi-slyota-i-novye-idei/202",
   },
   {
     id: "landscaping",
@@ -229,6 +243,8 @@ export const RESULTS_CARDS: ResultCardData[] = [
     ],
     declarationUrl: "/track/landscaping",
     pdfUrl: "/docs/itogovaya-deklaraciya-blagoustroystvo-2026.pdf",
+    forumTopicUrl:
+      "https://www.pravdakms.ru/t/blagoustrojstvo-goroda-k-100-letiyu-itogi-slyota-proekty-prostranstv-i-novye-idei/203",
   },
   {
     id: "events",
@@ -245,6 +261,8 @@ export const RESULTS_CARDS: ResultCardData[] = [
     ],
     declarationUrl: "/track/events",
     pdfUrl: "/docs/itogovaya-deklaraciya-sobytiya-2026.pdf",
+    forumTopicUrl:
+      "https://www.pravdakms.ru/t/sobytiya-k-100-letiyu-komsomolska-na-amure-kalendar-festivalej-2027-2032-i-novye-idei/204",
   },
 ];
 

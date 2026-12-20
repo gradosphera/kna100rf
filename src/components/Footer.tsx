@@ -51,13 +51,13 @@ export default function Footer() {
             </h3>
             <div className="space-y-2">
               <a
-                href="https://www.pravdakms.ru/c/kna-gorod-federalnogo-znacheniya/forum-vyzov-100-letiya/11"
+                href={SITE_CONFIG.forumDiscussionUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1.5 text-sm text-brand-400 hover:text-brand-300 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                Форум на PravdaKMS
+                Форум «Вызов 100-летия» на Правде-на-Амуре
               </a>
               <a
                 href={SITE_CONFIG.ideasDirectUrl}
