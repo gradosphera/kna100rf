@@ -1,32 +1,42 @@
-import { ExternalLink, MessageSquare } from 'lucide-react';
+import { MessageSquare, ExternalLink } from 'lucide-react';
 import { SITE_CONFIG } from '../data/forumData';
+import maxIconUrl from '../assets/icons/max.svg?url';
+import telegramIconUrl from '../assets/icons/telegram.svg?url';
 
 export default function InitiativesEmbed() {
   const embedUrl = `${import.meta.env.VITE_IDEAS_EMBED_URL || SITE_CONFIG.ideasEmbedUrl}?embed=true`;
-  const directUrl = import.meta.env.VITE_IDEAS_DIRECT_URL || SITE_CONFIG.ideasDirectUrl;
 
   return (
     <section id="initiatives" className="py-16 px-4 bg-slate-50 border-y border-slate-200">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-8">
+        <div className="mb-6">
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
             Банк инициатив
           </h2>
           <p className="text-slate-600 max-w-3xl text-base sm:text-lg">
-            Сбор предложений от жителей продолжается в режиме POST_FORUM для пополнения Свода инициатив и дальнейшей проработки на форуме.
+            Предлагайте инициативы, голосуйте за лучшие идеи и привязывайте TON-кошелёк для получения жетонов общественного признания «Благо» (BLG) прямо в мессенджере или на сайте
           </p>
           <div className="flex flex-wrap gap-3 mt-4">
             <a
-              href={directUrl}
+              href={SITE_CONFIG.maxBotUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#6E1AFF] hover:bg-[#5B15DB] text-white text-sm font-medium transition-colors"
             >
-              <ExternalLink className="w-4 h-4" />
-              Открыть на весь экран
+              <img src={maxIconUrl} alt="MAX" className="w-6 h-6" />
+              Мини-приложение MAX
             </a>
             <a
-              href={SITE_CONFIG.forumDiscussionUrl}
+              href={SITE_CONFIG.tgMiniAppUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2AABEE] hover:bg-[#229ED9] text-white text-sm font-medium transition-colors"
+            >
+              <img src={telegramIconUrl} alt="Telegram" className="w-6 h-6" />
+              Telegram Mini App
+            </a>
+            <a
+              href={SITE_CONFIG.forumUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors"

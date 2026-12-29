@@ -1,10 +1,11 @@
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, FileText, Lightbulb, CheckCircle2, ChevronRight, MessageSquare, ExternalLink } from 'lucide-react';
 import { TRACK_DECLARATIONS, SITE_CONFIG, RESULTS_CARDS } from '../data/forumData';
+import maxIconUrl from '../assets/icons/max.svg?url';
+import telegramIconUrl from '../assets/icons/telegram.svg?url';
 
 export default function TrackPage() {
   const { trackId } = useParams<{ trackId: string }>();
-  const navigate = useNavigate();
   const declaration = trackId ? TRACK_DECLARATIONS[trackId] : null;
   const currentCard = RESULTS_CARDS.find(c => c.trackId === trackId);
   const forumTopicUrl = currentCard?.forumTopicUrl || '';
@@ -21,13 +22,13 @@ export default function TrackPage() {
           <p className="text-slate-600 mb-6">
             Декларация для этого направления ещё не подготовлена.
           </p>
-          <button
-            onClick={() => navigate(-1)}
+          <a
+            href="/#"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Вернуться назад
-          </button>
+            Вернуться на главную
+          </a>
         </div>
       </div>
     );
@@ -50,13 +51,13 @@ export default function TrackPage() {
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0B132B] via-brand-950 to-forest-950 text-white py-12 px-4">
         <div className="max-w-4xl mx-auto">
-          <button
-            onClick={() => navigate(-1)}
+          <a
+            href="/#"
             className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
-            Назад на главную
-          </button>
+            На главную
+          </a>
           <h1 className="text-2xl sm:text-4xl font-bold mb-4">
             {declaration.title}
           </h1>
@@ -93,8 +94,28 @@ export default function TrackPage() {
         {/* Кнопки действий */}
         <div className="flex flex-wrap gap-3 mb-10">
           <a
+            href={SITE_CONFIG.maxBotUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6E1AFF] hover:bg-[#5B15DB] text-white font-semibold transition-colors shadow-soft"
+          >
+            <img src={maxIconUrl} alt="MAX" className="w-6 h-6" />
+            Подать идею в MAX
+            <ExternalLink className="w-4 h-4 opacity-70" />
+          </a>
+          <a
+            href={SITE_CONFIG.tgMiniAppUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2AABEE] hover:bg-[#229ED9] text-white font-semibold transition-colors shadow-soft"
+          >
+            <img src={telegramIconUrl} alt="Telegram" className="w-6 h-6" />
+            Предложить в Telegram
+            <ExternalLink className="w-4 h-4 opacity-70" />
+          </a>
+          <a
             href={pdfUrl}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-colors shadow-soft"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold transition-colors shadow-soft"
           >
             <FileText className="w-4 h-4" />
             Скачать PDF
@@ -104,20 +125,13 @@ export default function TrackPage() {
               href={forumTopicUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-colors shadow-soft"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold transition-colors shadow-soft"
             >
               <MessageSquare className="w-4 h-4" />
-              Присоединиться к обсуждению на форуме
+              Обсудить на форуме
               <ExternalLink className="w-4 h-4 opacity-70" />
             </a>
           )}
-          <button
-            onClick={handleProposeIdea}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors shadow-soft"
-          >
-            <Lightbulb className="w-4 h-4" />
-            Предложить идею в это направление
-          </button>
         </div>
 
         {/* Разделы декларации */}
@@ -156,7 +170,7 @@ export default function TrackPage() {
         </div>
 
         {/* Кнопка внизу */}
-        <div className="mt-12 text-center">
+        <div className="mt-12 text-center space-y-3">
           <button
             onClick={handleProposeIdea}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-base transition-colors shadow-brand-lg hover:-translate-y-0.5"
@@ -164,18 +178,26 @@ export default function TrackPage() {
             <Lightbulb className="w-5 h-5" />
             Предложить свою идею
           </button>
-          {forumTopicUrl && (
+          <div className="flex flex-wrap justify-center gap-3">
             <a
-              href={forumTopicUrl}
+              href={SITE_CONFIG.maxBotUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-base transition-colors shadow-soft hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6E1AFF] hover:bg-[#5B15DB] text-white font-semibold text-sm transition-colors"
             >
-              <MessageSquare className="w-5 h-5" />
-              Обсудить на форуме
-              <ExternalLink className="w-4 h-4 opacity-70" />
+              <img src={maxIconUrl} alt="MAX" className="w-6 h-6" />
+              Подать идею в MAX
             </a>
-          )}
+            <a
+              href={SITE_CONFIG.tgMiniAppUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2AABEE] hover:bg-[#229ED9] text-white font-semibold text-sm transition-colors"
+            >
+              <img src={telegramIconUrl} alt="Telegram" className="w-6 h-6" />
+              Предложить в Telegram
+            </a>
+          </div>
         </div>
       </div>
     </div>

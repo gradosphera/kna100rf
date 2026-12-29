@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   registrationDeadline: "2026-12-05T23:59:59+10:00",
   ideasEmbedUrl: "https://идеи.кна100.рф",
   ideasDirectUrl: "https://идеи.кна100.рф",
-  forumUrl: "https://идеи.кна100.рф",
+  forumUrl: "https://pravdakms.ru",
   forumDiscussionUrl: "https://www.pravdakms.ru/c/kna-gorod-federalnogo-znacheniya/forum-vyzov-100-letiya/11",
   polozheniePdfUrl: "/docs/polozhenie-forum-100.pdf",
   declarationPdfUrl: "/docs/itogovaya-deklaraciya-info-politika-2026.pdf",
@@ -22,7 +22,15 @@ export const SITE_CONFIG = {
   eventDateText: "11 декабря 2026 года",
   eventVenue: "Детский технопарк «Эвристика»",
   eventAddress: "г. Комсомольск-на-Амуре, ул. Дзержинского, 15",
+  // Forum 2026 new URLs
+  maxBotUrl: "https://max.ru/id2703102708_4_bot",
+  tgMiniAppUrl: "https://t.me/idea100app/new",
+  ideasWebUrl: "https://xn--100-5cd3cs.xn--p1ai",
+  vkAlbumUrl: "https://vk.ru/album-28966440_312645899",
 };
+
+export const FORUM_2026_GALLERY_URL = "https://vk.ru/album-28966440_312645899";
+export const FORUM_2026_LOCAL_PHOTOS_DIR = "/assets/forum-2026/";
 
 export const TRACKS: TrackOption[] = [
   {

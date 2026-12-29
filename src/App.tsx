@@ -3,12 +3,10 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ChallengeBanner from './components/ChallengeBanner';
 import TracksSection from './components/TracksSection';
-import ResultsSection from './components/ResultsSection';
 import InitiativesEmbed from './components/InitiativesEmbed';
-import ProgramSection from './components/ProgramSection';
-import DocumentsSection from './components/DocumentsSection';
 import Footer from './components/Footer';
 import TrackPage from './pages/TrackPage';
+import Forum2026Page from './pages/Forum2026Page';
 
 function HomePage() {
   return (
@@ -16,10 +14,7 @@ function HomePage() {
       <Hero />
       <ChallengeBanner />
       <TracksSection />
-      <ResultsSection />
       <InitiativesEmbed />
-      <ProgramSection />
-      <DocumentsSection />
     </>
   );
 }
@@ -31,6 +26,7 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/track/:trackId" element={<TrackPage />} />
+          <Route path="/forum-2026" element={<Forum2026Page />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
