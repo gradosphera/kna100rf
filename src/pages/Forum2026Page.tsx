@@ -166,13 +166,13 @@ export default function Forum2026Page() {
                 )}
                 <div className="flex flex-wrap gap-2 mt-auto">
                   {card.declarationUrl && (
-                    <a
-                      href={card.declarationUrl}
+                    <Link
+                      to={card.declarationUrl}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-200/70 transition-colors"
                     >
                       Читать полностью
                       <ChevronRight className="w-3 h-3" />
-                    </a>
+                    </Link>
                   )}
                   {card.pdfUrl && (
                     <a
