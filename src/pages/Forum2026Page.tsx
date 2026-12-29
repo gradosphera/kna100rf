@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowLeft, FileText, ExternalLink, ChevronRight, Calendar, MapPin, X, ChevronLeft, ChevronRight as ChevronRightIcon } from 'lucide-react';
 import {
   RESULTS_CARDS,
@@ -51,13 +52,13 @@ export default function Forum2026Page() {
       {/* Page Header */}
       <div className="bg-gradient-to-br from-[#0B132B] via-brand-950 to-forest-950 text-white py-10 px-4">
         <div className="max-w-6xl mx-auto">
-          <a
-            href="/#"
+          <Link
+            to="/"
             className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             На главную
-          </a>
+          </Link>
           <h1 className="text-2xl sm:text-4xl font-bold mb-3">
             Итоги Слёта городских сообществ «Вызов 100-летия»
           </h1>

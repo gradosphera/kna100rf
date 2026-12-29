@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { SITE_CONFIG } from '../data/forumData';
 import maxIconUrl from '../assets/icons/max.svg?url';
@@ -42,7 +43,7 @@ export default function Hero() {
             rel="noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#6E1AFF] hover:bg-[#5B15DB] text-white font-semibold text-base shadow-brand-lg transition-all hover:-translate-y-0.5"
           >
-            <img src={maxIconUrl} alt="MAX" className="w-6 h-6" />
+            <img src={maxIconUrl} alt="MAX" className="w-5 h-5" />
             <span>Открыть в MAX</span>
             <ExternalLink className="w-4 h-4 opacity-60" />
           </a>
@@ -58,24 +59,24 @@ export default function Hero() {
             <ExternalLink className="w-4 h-4 opacity-60" />
           </a>
 
-          <a
-            href="#initiatives"
+          <Link
+            to="#initiatives"
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-all hover:-translate-y-0.5"
           >
             <ExternalLink className="w-5 h-5" />
             <span>Веб-версия банка идей</span>
-          </a>
+          </Link>
         </div>
 
         {/* Ссылка на итоги слёта */}
         <div className="animate-slide-up-delay">
-          <a
-            href="/#/forum-2026"
+          <Link
+            to="/forum-2026"
             className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors"
           >
             Слёт городских сообществ 11 декабря 2026 состоялся
             <span className="text-brand-400">→ Смотреть фотоотчёт и итоги</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

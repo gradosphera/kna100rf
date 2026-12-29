@@ -1,14 +1,11 @@
 import {
-  Compass,
-  Leaf,
-  PartyPopper,
-  Megaphone,
   Lightbulb,
 } from 'lucide-react';
 import { TRACKS, TrackOption } from '../data/forumData';
 import SectionTitle from './SectionTitle';
 import Section from './Section';
 import Card from './Card';
+import { Link } from 'react-router-dom';
 import { platformIcons, PlatformKey } from './PlatformIcons';
 
 const trackPlatformMap: Record<string, PlatformKey> = {
@@ -66,12 +63,12 @@ export default function TracksSection() {
                   <Lightbulb className="w-3.5 h-3.5" />
                   Подать идею
                 </button>
-                <a
-                  href={`/track/${track.id}`}
+                <Link
+                  to={`/track/${track.id}`}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/70 transition-colors"
                 >
                   Итоги площадки →
-                </a>
+                </Link>
               </div>
             </Card>
           );

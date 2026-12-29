@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { MessageSquare, ExternalLink } from 'lucide-react';
 import { SITE_CONFIG } from '../data/forumData';
 import maxIconUrl from '../assets/icons/max.svg?url';
@@ -23,7 +24,7 @@ export default function InitiativesEmbed() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#6E1AFF] hover:bg-[#5B15DB] text-white text-sm font-medium transition-colors"
             >
-              <img src={maxIconUrl} alt="MAX" className="w-6 h-6" />
+              <img src={maxIconUrl} alt="MAX" className="w-4 h-4" />
               Мини-приложение MAX
             </a>
             <a
@@ -32,7 +33,7 @@ export default function InitiativesEmbed() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2AABEE] hover:bg-[#229ED9] text-white text-sm font-medium transition-colors"
             >
-              <img src={telegramIconUrl} alt="Telegram" className="w-6 h-6" />
+              <img src={telegramIconUrl} alt="Telegram" className="w-4 h-4" />
               Telegram Mini App
             </a>
             <a

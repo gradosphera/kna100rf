@@ -22,13 +22,13 @@ export default function TrackPage() {
           <p className="text-slate-600 mb-6">
             Декларация для этого направления ещё не подготовлена.
           </p>
-          <a
-            href="/#"
+          <Link
+            to="/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Вернуться на главную
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -51,13 +51,13 @@ export default function TrackPage() {
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0B132B] via-brand-950 to-forest-950 text-white py-12 px-4">
         <div className="max-w-4xl mx-auto">
-          <a
-            href="/#"
+          <Link
+            to="/"
             className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             На главную
-          </a>
+          </Link>
           <h1 className="text-2xl sm:text-4xl font-bold mb-4">
             {declaration.title}
           </h1>

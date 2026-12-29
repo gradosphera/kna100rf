@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Calendar, Users, FileText } from 'lucide-react';
 
 export default function ChallengeBanner() {
@@ -50,12 +51,12 @@ export default function ChallengeBanner() {
 
         {/* Кнопки */}
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a
-            href="/#/forum-2026"
+          <Link
+            to="/forum-2026"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-600 text-white font-semibold text-base shadow-soft transition-all hover:-translate-y-0.5"
           >
             Итоги, документы и фотоотчёт
-          </a>
+          </Link>
           <a
             href="https://vk.ru/album-28966440_312645899"
             target="_blank"
