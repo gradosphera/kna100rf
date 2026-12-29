@@ -72,7 +72,7 @@ export default function Footer() {
                 className="flex items-center gap-1.5 text-sm text-brand-400 hover:text-brand-300 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                Форум «Правда-на-Амуре»
+                Навигатор «Вызов 100-летия»
               </a>
               <a
                 href="https://github.com/gradosphera/kna100rf"
