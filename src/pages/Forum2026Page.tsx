@@ -1,4 +1,5 @@
-import { ArrowLeft, FileText, ExternalLink, ChevronRight, Calendar, MapPin } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ArrowLeft, FileText, ExternalLink, ChevronRight, Calendar, MapPin, X, ChevronLeft, ChevronRight as ChevronRightIcon } from 'lucide-react';
 import {
   RESULTS_CARDS,
   ROADMAP_STEPS,
@@ -19,10 +20,32 @@ const trackPlatformMap: Record<string, PlatformKey> = {
   info_policy: 'ideas',
 };
 
-// Первые 4 фото для превью галереи
-const GALLERY_PREVIEW_COUNT = 4;
-
 export default function Forum2026Page() {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const openLightbox = (index: number) => setLightboxIndex(index);
+  const closeLightbox = () => setLightboxIndex(null);
+
+  const goToPrev = () => {
+    if (lightboxIndex !== null && lightboxIndex > 0) setLightboxIndex(lightboxIndex - 1);
+  };
+  const goToNext = () => {
+    if (lightboxIndex !== null && lightboxIndex < 262) setLightboxIndex(lightboxIndex + 1);
+  };
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (lightboxIndex === null) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') goToPrev();
+    if (e.key === 'ArrowRight') goToNext();
+  };
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  });
+
+  const photoUrl = (i: number) => `${FORUM_2026_LOCAL_PHOTOS_DIR}${String(i + 1).padStart(3, '0')}.webp`;
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Page Header */}
@@ -60,30 +83,40 @@ export default function Forum2026Page() {
           accentColor="brand"
         />
         <Card hover={false}>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
-            {Array.from({ length: GALLERY_PREVIEW_COUNT }, (_, i) => (
-              <div
+          {/* Горизонтальная прокручиваемая галерея */}
+          <div className="flex gap-2 overflow-x-auto pb-3 snap-x snap-mandatory">
+            {Array.from({ length: 263 }, (_, i) => (
+              <button
                 key={i}
-                className="aspect-video rounded-lg overflow-hidden bg-slate-200"
+                type="button"
+                onClick={() => openLightbox(i)}
+                className="flex-none w-40 sm:w-48 md:w-56 snap-center focus:outline-none"
               >
-                <img
-                  src={`${FORUM_2026_LOCAL_PHOTOS_DIR}${String(i + 1).padStart(3, '0')}.webp`}
-                  alt={`Фото ${i + 1}`}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
+                <div className="aspect-[3/2] rounded-lg overflow-hidden bg-slate-200 ring-1 ring-slate-200 hover:ring-brand-400 transition-all">
+                  <img
+                    src={photoUrl(i)}
+                    alt={`Фото ${i + 1}`}
+                    className="w-full h-full object-cover"
+                    loading={i < 20 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              </button>
             ))}
           </div>
-          <a
-            href={FORUM_2026_GALLERY_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-600 text-white font-semibold text-sm transition-colors"
-          >
-            Смотреть фотоальбом ВКонтакте
-            <ExternalLink className="w-4 h-4 opacity-70" />
-          </a>
+          <div className="flex items-center justify-between mt-4">
+            <span className="text-sm text-slate-500">
+              Всего фото: 263
+            </span>
+            <a
+              href={FORUM_2026_GALLERY_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-600 text-white font-semibold text-sm transition-colors"
+            >
+              Смотреть фотоальбом ВКонтакте
+              <ExternalLink className="w-4 h-4 opacity-70" />
+            </a>
+          </div>
         </Card>
       </Section>
 
@@ -317,6 +350,66 @@ export default function Forum2026Page() {
           </div>
         </div>
       </Section>
+
+      {/* Lightbox Modal */}
+      {lightboxIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center animate-fade-in"
+          onClick={closeLightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Фото ${lightboxIndex + 1} из 263`}
+        >
+          {/* Закрыть */}
+          <button
+            type="button"
+            onClick={closeLightbox}
+            className="absolute top-4 right-4 z-50 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            aria-label="Закрыть"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          {/* Номер фото */}
+          <div className="absolute top-4 left-4 z-50 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium">
+            {lightboxIndex + 1} / 263
+          </div>
+
+          {/* Предыдущее */}
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); goToPrev(); }}
+            disabled={lightboxIndex === 0}
+            className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-50 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors disabled:opacity-30 disabled:cursor-default"
+            aria-label="Предыдущее фото"
+          >
+            <ChevronLeft className="w-7 h-7" />
+          </button>
+
+          {/* Изображение */}
+          <div
+            className="flex-1 flex items-center justify-center px-4 sm:px-12 max-h-[85vh] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={photoUrl(lightboxIndex)}
+              alt={`Фото ${lightboxIndex + 1}`}
+              className="max-w-full max-h-[85vh] object-contain rounded-lg"
+            />
+          </div>
+
+          {/* Следующее */}
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); goToNext(); }}
+            disabled={lightboxIndex === 262}
+            className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-50 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors disabled:opacity-30 disabled:cursor-default"
+            aria-label="Следующее фото"
+          >
+            <ChevronRightIcon className="w-7 h-7" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

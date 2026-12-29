@@ -3,6 +3,16 @@ import { Calendar, Users, FileText } from 'lucide-react';
 export default function ChallengeBanner() {
   return (
     <section className="relative bg-gradient-to-br from-brand-50 to-amber-50 py-12 sm:py-16 px-4 overflow-hidden">
+      {/* Фоновое фото слёта */}
+      <div className="absolute inset-0 pointer-events-none select-none">
+        <img
+          src="/assets/forum-2026/115.webp"
+          alt=""
+          className="w-full h-full object-cover"
+          style={{ opacity: 0.33 }}
+        />
+      </div>
+
       {/* Водяной знак «100» */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[200px] sm:text-[320px] font-extrabold text-brand-100/50 pointer-events-none select-none leading-none">
         100
