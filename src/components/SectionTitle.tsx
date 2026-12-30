@@ -25,12 +25,12 @@ export default function SectionTitle({
     <div className={`flex flex-col ${alignment} gap-3 mb-10`}>
       <div className="flex items-center gap-3">
         <div className={`h-1 w-10 rounded-full ${colorMap[accentColor]}`} />
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white">
           {title}
         </h2>
       </div>
       {subtitle && (
-        <p className={`text-base sm:text-lg text-slate-600 max-w-2xl ${align === 'center' ? 'text-center' : ''}`}>
+        <p className={`text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl ${align === 'center' ? 'text-center' : ''}`}>
           {subtitle}
         </p>
       )}

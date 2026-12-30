@@ -7,12 +7,12 @@ interface BadgeProps {
 }
 
 const variantClasses = {
-  default: 'bg-slate-100 text-slate-700',
-  accent: 'bg-accent-100 text-accent-700',
-  ember: 'bg-ember-100 text-ember-700',
-  forest: 'bg-forest-100 text-forest-700',
-  violet: 'bg-violet-100 text-violet-700',
-  brand: 'bg-brand-100 text-brand-700',
+  default: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+  accent: 'bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300',
+  ember: 'bg-ember-100 text-ember-700 dark:bg-ember-900/40 dark:text-ember-300',
+  forest: 'bg-forest-100 text-forest-700 dark:bg-forest-900/40 dark:text-forest-300',
+  violet: 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
+  brand: 'bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300',
 };
 
 const sizeClasses = {

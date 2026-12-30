@@ -3,7 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1e3a8a" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <!-- Theme detection (no FOUC) -->
+    <script>
+      (function() {
+        try {
+          var s = localStorage.getItem('theme');
+          var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.className = (s ? s === 'dark' : d) ? 'dark' : '';
+        } catch(e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="Общественная кампания подготовки к 100-летию Комсомольска-на-Амуре. Слёт городских сообществ «Вызов 100-летия» — 11 декабря 2026 года."

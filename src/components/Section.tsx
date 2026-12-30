@@ -8,8 +8,8 @@ interface SectionProps {
 }
 
 const variantClasses = {
-  default: 'bg-white',
-  alt: 'bg-slate-50',
+  default: 'bg-white dark:bg-slate-900',
+  alt: 'bg-slate-50 dark:bg-slate-950',
   dark: 'bg-gradient-to-br from-[#0B132B] via-brand-950 to-forest-950 text-white',
 };
 

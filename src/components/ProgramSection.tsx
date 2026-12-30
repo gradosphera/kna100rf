@@ -4,7 +4,6 @@ import SectionTitle from './SectionTitle';
 import Section from './Section';
 
 export default function ProgramSection() {
-  // Ключевые пункты, которые нужно выделить
   const keyIndices = [0, 1, 2, 3, 6, 7];
 
   return (
@@ -17,8 +16,7 @@ export default function ProgramSection() {
       />
 
       <div className="relative">
-        {/* Вертикальная timeline-линия */}
-        <div className="absolute left-5 top-0 bottom-0 w-px bg-slate-200 hidden sm:block" />
+        <div className="absolute left-5 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block" />
 
         <div className="space-y-3">
           {PROGRAM_SCHEDULE.map((item, idx) => {
@@ -28,11 +26,10 @@ export default function ProgramSection() {
                 key={idx}
                 className={`relative flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pl-10 sm:pl-0 p-4 rounded-xl border transition-colors ${
                   isKey
-                    ? 'bg-brand-50/50 border-brand-200'
-                    : 'bg-white border-slate-200 hover:border-slate-300'
+                    ? 'bg-brand-50/50 dark:bg-brand-900/20 border-brand-200 dark:border-brand-800'
+                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
                 }`}
               >
-                {/* Маркер на timeline */}
                 <div className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 bg-white sm:hidden"
                   style={{ borderColor: isKey ? '#2563eb' : '#e2e8f0' }}
                 />
@@ -46,7 +43,7 @@ export default function ProgramSection() {
                   <Clock className={`w-4 h-4 shrink-0 mt-0.5 ${
                     isKey ? 'text-brand-600' : 'text-slate-400'
                   }`} />
-                  <p className={`text-slate-700 ${isKey ? 'font-medium' : ''}`}>
+                  <p className={`text-slate-700 dark:text-slate-300 ${isKey ? 'font-medium' : ''}`}>
                     {item.title}
                   </p>
                 </div>

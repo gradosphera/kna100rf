@@ -48,7 +48,7 @@ export default function Forum2026Page() {
 
   const photoUrl = (i: number) => `${FORUM_2026_LOCAL_PHOTOS_DIR}${String(i + 1).padStart(3, '0')}.webp`;
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       {/* Page Header */}
       <div className="bg-gradient-to-br from-[#0B132B] via-brand-950 to-forest-950 text-white py-10 px-4">
         <div className="max-w-6xl mx-auto">
@@ -93,7 +93,7 @@ export default function Forum2026Page() {
                 onClick={() => openLightbox(i)}
                 className="flex-none w-40 sm:w-48 md:w-56 snap-center focus:outline-none"
               >
-                <div className="aspect-[3/2] rounded-lg overflow-hidden bg-slate-200 ring-1 ring-slate-200 hover:ring-brand-400 transition-all">
+                <div className="aspect-[3/2] rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-700 ring-1 ring-slate-200 dark:ring-slate-600 hover:ring-brand-400 transition-all">
                   <img
                     src={photoUrl(i)}
                     alt={`Фото ${i + 1}`}
@@ -105,7 +105,7 @@ export default function Forum2026Page() {
             ))}
           </div>
           <div className="flex items-center justify-between mt-4">
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-slate-500 dark:text-slate-400">
               Всего фото: 263
             </span>
             <a
@@ -138,11 +138,11 @@ export default function Forum2026Page() {
             return (
               <Card key={card.id}>
                 <div className="flex items-center gap-3 mb-3">
-                  <span className={`inline-flex items-center justify-center w-11 h-11 rounded-xl ${platformStyle?.bg || 'bg-slate-100'} ${platformStyle?.text || 'text-slate-700'}`}>
+                  <span className={`inline-flex items-center justify-center w-11 h-11 rounded-xl ${platformStyle?.bg || 'bg-slate-100 dark:bg-slate-700/50'} ${platformStyle?.text || 'text-slate-700 dark:text-slate-200'}`}>
                     {IconComponent ? <IconComponent /> : <FileText className="w-5 h-5" />}
                   </span>
                   <div>
-                    <h3 className="font-bold text-slate-900 text-base">
+                    <h3 className="font-bold text-slate-900 dark:text-white text-base">
                       {card.label}
                     </h3>
                     <Badge variant={platformStyle?.color as any || 'default'} size="sm">
@@ -150,13 +150,13 @@ export default function Forum2026Page() {
                     </Badge>
                   </div>
                 </div>
-                <p className="text-sm text-slate-600 mb-3">{card.description}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">{card.description}</p>
                 {card.keyTheses && card.keyTheses.length > 0 && (
                   <ul className="space-y-1.5 mb-4">
                     {card.keyTheses.slice(0, 4).map((thesis, idx) => (
                       <li
                         key={idx}
-                        className="text-xs text-slate-600 leading-relaxed flex items-start gap-2"
+                        className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed flex items-start gap-2"
                       >
                         <span className="text-brand-600 mt-0.5 shrink-0">•</span>
                         <span>{thesis}</span>
@@ -168,7 +168,7 @@ export default function Forum2026Page() {
                   {card.declarationUrl && (
                     <Link
                       to={card.declarationUrl}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-200/70 transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors"
                     >
                       Читать полностью
                       <ChevronRight className="w-3 h-3" />
@@ -202,14 +202,14 @@ export default function Forum2026Page() {
           {/* Сводный документ */}
           <Card hover={false}>
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
-                <FileText className="w-5 h-5 text-red-700" />
+              <div className="w-11 h-11 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0">
+                <FileText className="w-5 h-5 text-red-700 dark:text-red-400" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="font-bold text-slate-900 text-base mb-1">
+                <h3 className="font-bold text-slate-900 dark:text-white text-base mb-1">
                   Свод инициатив жителей Комсомольска-на-Амуре к 100-летию
                 </h3>
-                <p className="text-sm text-slate-600 mb-2">
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-2">
                   Единый документ, объединяющий все инициативы, собранные в ходе форума «Вызов 100-летия»
                 </p>
                 <a
@@ -227,14 +227,14 @@ export default function Forum2026Page() {
           {RESULTS_CARDS.map((card) => (
             <Card key={card.id} hover={false}>
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
-                  <FileText className="w-5 h-5 text-red-700" />
+                <div className="w-11 h-11 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0">
+                  <FileText className="w-5 h-5 text-red-700 dark:text-red-400" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-bold text-slate-900 text-base mb-1">
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base mb-1">
                     {card.label}
                   </h3>
-                  <p className="text-sm text-slate-600 mb-2">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-2">
                     {card.description}
                   </p>
                   {card.pdfUrl && (
@@ -254,14 +254,14 @@ export default function Forum2026Page() {
           {/* Положение */}
           <Card hover={false}>
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
-                <FileText className="w-5 h-5 text-red-700" />
+              <div className="w-11 h-11 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0">
+                <FileText className="w-5 h-5 text-red-700 dark:text-red-400" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="font-bold text-slate-900 text-base mb-1">
+                <h3 className="font-bold text-slate-900 dark:text-white text-base mb-1">
                   Положение о форуме «Вызов 100-летия»
                 </h3>
-                <p className="text-sm text-slate-600 mb-2">
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-2">
                   Документ, определяющий порядок проведения форума и статус его результатов
                 </p>
                 <a
@@ -287,7 +287,7 @@ export default function Forum2026Page() {
         />
         <div className="relative">
           {/* Вертикальная линия */}
-          <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-brand-200 hidden sm:block" />
+          <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-brand-200 dark:bg-brand-800 hidden sm:block" />
 
           <div className="space-y-6">
             {ROADMAP_STEPS.map((step, idx) => {
@@ -302,7 +302,7 @@ export default function Forum2026Page() {
                     isActive
                       ? 'ring-2 ring-brand-500 shadow-brand'
                       : isCompleted
-                      ? 'border-emerald-200'
+                      ? 'border-emerald-200 dark:border-emerald-800'
                       : ''
                   }`}
                 >
@@ -315,7 +315,7 @@ export default function Forum2026Page() {
                             ? 'bg-brand-700 text-white'
                             : isCompleted
                             ? 'bg-emerald-600 text-white'
-                            : 'bg-slate-200 text-slate-500'
+                            : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         {idx + 1}
@@ -323,7 +323,7 @@ export default function Forum2026Page() {
                     </div>
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-brand-700">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400">
                           {step.period}
                         </span>
                         {isCompleted && (
@@ -337,10 +337,10 @@ export default function Forum2026Page() {
                           </Badge>
                         )}
                       </div>
-                      <h3 className="font-bold text-slate-900 text-lg mb-2">
+                      <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-2">
                         {step.title}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                         {step.description}
                       </p>
                     </div>

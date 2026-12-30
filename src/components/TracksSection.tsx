@@ -42,14 +42,14 @@ export default function TracksSection() {
           return (
             <Card key={track.id}>
               <div className="flex items-center gap-3 mb-3">
-                <span className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${platformStyle?.bg || 'bg-slate-100'} ${platformStyle?.text || 'text-slate-700'}`}>
+                <span className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${platformStyle?.bg || 'bg-slate-100 dark:bg-slate-700/50'} ${platformStyle?.text || 'text-slate-700 dark:text-slate-200'}`}>
                   {IconComponent ? <IconComponent /> : <Lightbulb className="w-6 h-6" />}
                 </span>
-                <h3 className="font-bold text-slate-900 text-lg">
+                <h3 className="font-bold text-slate-900 dark:text-white text-lg">
                   {track.label}
                 </h3>
               </div>
-              <p className="text-sm text-slate-600 mb-4 leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
                 {track.description}
               </p>
               <div className="flex flex-wrap gap-2 mt-auto">
@@ -62,7 +62,7 @@ export default function TracksSection() {
                 </button>
                 <Link
                   to={`/track/${track.id}`}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/70 transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors"
                 >
                   Итоги площадки →
                 </Link>

@@ -24,26 +24,26 @@ function ResultCard({ card }: ResultCardProps) {
 
   if (card.status === 'published') {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden hover:shadow-brand hover:-translate-y-1 transition-all duration-300 flex flex-col">
+      <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-soft overflow-hidden hover:shadow-brand hover:-translate-y-1 transition-all duration-300 flex flex-col">
         {/* Header */}
         <div className="p-6 pb-4">
           <div className="flex items-start gap-3 mb-3">
             <span className="text-3xl shrink-0">{card.icon}</span>
             <div>
-              <h3 className="font-bold text-slate-900 text-lg">{card.label}</h3>
-              <p className="text-sm text-slate-600">{card.description}</p>
+              <h3 className="font-bold text-slate-900 dark:text-white text-lg">{card.label}</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300">{card.description}</p>
             </div>
           </div>
 
           {/* Ключевые тезисы */}
           {card.keyTheses && card.keyTheses.length > 0 && (
             <div className="mb-4">
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
                 Ключевые тезисы:
               </p>
               <ul className="space-y-1.5">
                 {card.keyTheses.map((thesis, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
+                  <li key={idx} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
                     <ChevronRight className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
                     <span>{thesis}</span>
                   </li>
@@ -64,9 +64,9 @@ function ResultCard({ card }: ResultCardProps) {
             </Link>
           )}
           {card.pdfUrl && (
-            <a
-              href={card.pdfUrl}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors"
+              <a
+                href={card.pdfUrl}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors"
             >
               <FileText className="w-4 h-4" />
               Скачать PDF
@@ -96,8 +96,8 @@ function ResultCard({ card }: ResultCardProps) {
         <div className="flex items-start gap-3 mb-3">
           <span className="text-3xl shrink-0">{card.icon}</span>
           <div>
-            <h3 className="font-bold text-slate-900 text-lg">{card.label}</h3>
-            <p className="text-sm text-slate-600">{card.description}</p>
+            <h3 className="font-bold text-slate-900 dark:text-white text-lg">{card.label}</h3>
+            <p className="text-sm text-slate-600 dark:text-slate-300">{card.description}</p>
           </div>
         </div>
 

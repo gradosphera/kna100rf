@@ -14,12 +14,12 @@ export default function TrackPage() {
 
   if (!declaration) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
         <div className="text-center px-4">
-          <h1 className="text-2xl font-bold text-slate-900 mb-3">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
             Страница не найдена
           </h1>
-          <p className="text-slate-600 mb-6">
+          <p className="text-slate-600 dark:text-slate-300 mb-6">
             Декларация для этого направления ещё не подготовлена.
           </p>
           <Link
@@ -47,7 +47,7 @@ export default function TrackPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0B132B] via-brand-950 to-forest-950 text-white py-12 px-4">
         <div className="max-w-4xl mx-auto">
@@ -139,26 +139,26 @@ export default function TrackPage() {
           {declaration.sections.map((section) => (
             <div
               key={section.number}
-              className="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden"
+              className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-soft overflow-hidden"
             >
               {/* Заголовок раздела */}
-              <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+              <div className="bg-slate-50 dark:bg-slate-900/50 px-6 py-4 border-b border-slate-200 dark:border-slate-700">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-brand-700 text-white text-sm font-bold flex items-center justify-center">
                     {section.number}
                   </div>
-                  <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                     {section.title}
                   </h2>
                 </div>
               </div>
 
               {/* Пункты */}
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-700">
                 {section.items.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 px-6 py-4 text-sm sm:text-base text-slate-700 leading-relaxed"
+                    className="flex items-start gap-3 px-6 py-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"
                   >
                     <CheckCircle2 className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                     <span>{item}</span>

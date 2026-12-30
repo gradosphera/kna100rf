@@ -18,7 +18,7 @@ export default function Footer() {
                 КНА100.РФ
               </h3>
             </div>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-400 dark:text-slate-400 leading-relaxed">
               Общественная платформа сбора и голосования за городские инициативы к 100-летию Комсомольска-на-Амуре (2032).
             </p>
           </div>
