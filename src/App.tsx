@@ -3,7 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ChallengeBanner from './components/ChallengeBanner';
 import TracksSection from './components/TracksSection';
-import InitiativesEmbed from './components/InitiativesEmbed';
+import InitiativesFeed from './components/InitiativesFeed';
 import Footer from './components/Footer';
 import TrackPage from './pages/TrackPage';
 import Forum2026Page from './pages/Forum2026Page';
@@ -14,7 +14,7 @@ function HomePage() {
       <Hero />
       <ChallengeBanner />
       <TracksSection />
-      <InitiativesEmbed />
+      <InitiativesFeed />
     </>
   );
 }

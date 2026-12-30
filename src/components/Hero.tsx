@@ -60,7 +60,7 @@ export default function Hero() {
           </a>
 
           <Link
-            to="#initiatives"
+            to="#list"
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-all hover:-translate-y-0.5"
           >
             <ExternalLink className="w-5 h-5" />

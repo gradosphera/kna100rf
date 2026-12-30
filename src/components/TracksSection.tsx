@@ -17,14 +17,11 @@ const trackPlatformMap: Record<string, PlatformKey> = {
 
 export default function TracksSection() {
   const handleProposeIdea = (trackId: string) => {
-    const el = document.getElementById('initiatives');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-    const iframe = document.getElementById('initiatives-iframe') as HTMLIFrameElement | null;
-    if (iframe) {
-      iframe.src = `${import.meta.env.VITE_IDEAS_EMBED_URL || 'https://идеи.кна100.рф'}/?embed=true&track=${trackId}`;
-    }
+    window.location.hash = `list?track=${trackId}`;
+    setTimeout(() => {
+      const el = document.getElementById('list');
+      el?.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
   };
 
   return (
