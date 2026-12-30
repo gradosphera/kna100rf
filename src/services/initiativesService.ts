@@ -1,19 +1,5 @@
-const RAW_URL =
-  'https://raw.githubusercontent.com/gradosphera/kms-100-forum/refs/heads/main/data/initiatives.json';
-
-const CORS_PROXY =
-  'https://api.allorigins.win/raw?url=' + encodeURIComponent(RAW_URL);
-
-async function fetchWithFallback(url: string): Promise<Response> {
-  try {
-    const res = await fetch(url, { headers: { 'Cache-Control': 'no-cache' } });
-    if (res.ok) return res;
-    // Fall through to proxy
-  } catch {
-    // Fall through to proxy
-  }
-  return fetch(CORS_PROXY, { headers: { 'Cache-Control': 'no-cache' } });
-}
+const INITIATIVES_URL =
+  'https://cdn.jsdelivr.net/gh/gradosphera/kms-100-forum@main/data/initiatives.json';
 
 // ─── Типы данных ───
 
@@ -123,17 +109,13 @@ export async function fetchInitiatives(): Promise<{
     return { meta: cache.data.meta, initiatives: processed };
   }
 
-  const response = await fetchWithFallback(RAW_URL);
+  const response = await fetch(INITIATIVES_URL);
 
   if (!response.ok) {
     throw new Error(`Failed to fetch initiatives: ${response.status} ${response.statusText}`);
   }
 
-  // CORS proxy wraps response in { contents: "..." }
-  const wrapper = await response.json();
-  const data: InitiativesResponse = wrapper.contents
-    ? JSON.parse(wrapper.contents)
-    : wrapper;
+  const data: InitiativesResponse = await response.json();
 
   cache = { data, timestamp: now };
 
