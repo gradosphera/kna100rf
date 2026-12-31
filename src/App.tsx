@@ -39,9 +39,9 @@ function HomePage() {
     <>
       <ScrollToHash />
       <Hero />
+      <InitiativesFeed />
       <ChallengeBanner />
       <TracksSection />
-      <InitiativesFeed />
     </>
   );
 }
