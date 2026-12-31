@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
 import { fetchInitiatives, NormalizedInitiative } from '../services/initiativesService';
 import { formatDate } from '../utils/formatDate';
 import {
@@ -18,9 +17,6 @@ const TRACK_FILTERS: { id: 'all' | TrackId; label: string }[] = [
   { id: 'events', label: '🎉 События' },
   { id: 'info_policy', label: '📢 Информационная политика' },
 ];
-
-const MAX_URL = 'https://max.ru/id2703102708_4_bot';
-const TG_URL = 'https://t.me/idea100app/new';
 
 // ─── Скелетон ───
 
@@ -116,28 +112,6 @@ function InitiativeCard({ idea }: { idea: NormalizedInitiative }) {
           )}
         </div>
       </div>
-
-      {/* Кнопки голосования */}
-      <div className="flex gap-2 pt-1">
-        <a
-          href={MAX_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6E1AFF] hover:bg-[#5B15DB] text-white text-xs font-medium transition-colors"
-        >
-          MAX
-          <ExternalLink className="w-3 h-3 opacity-60" />
-        </a>
-        <a
-          href={TG_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2AABEE] hover:bg-[#229ED9] text-white text-xs font-medium transition-colors"
-        >
-          Telegram
-          <ExternalLink className="w-3 h-3 opacity-60" />
-        </a>
-      </div>
     </div>
   );
 }
@@ -156,22 +130,6 @@ function ErrorView({ onRetry }: { onRetry: () => void }) {
         >
           Обновить ленту
         </button>
-        <a
-          href={MAX_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="px-4 py-2 rounded-lg bg-[#6E1AFF] hover:bg-[#5B15DB] text-white text-sm font-medium transition-colors"
-        >
-          Предложить идею в MAX
-        </a>
-        <a
-          href={TG_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="px-4 py-2 rounded-lg bg-[#2AABEE] hover:bg-[#229ED9] text-white text-sm font-medium transition-colors"
-        >
-          Предложить идею в Telegram
-        </a>
       </div>
     </div>
   );
@@ -277,26 +235,6 @@ export default function InitiativesFeed() {
               {data.meta.count} инициатив · Обновлено {formatDate(data.meta.exported_at)}
             </p>
           )}
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={MAX_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#6E1AFF] hover:bg-[#5B15DB] text-white text-sm font-medium transition-colors"
-            >
-              Предложить идею в MAX
-              <ExternalLink className="w-3.5 h-3.5 opacity-60" />
-            </a>
-            <a
-              href={TG_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2AABEE] hover:bg-[#229ED9] text-white text-sm font-medium transition-colors"
-            >
-              Предложить идею в Telegram
-              <ExternalLink className="w-3.5 h-3.5 opacity-60" />
-            </a>
-          </div>
         </div>
 
         {/* Фильтры */}
