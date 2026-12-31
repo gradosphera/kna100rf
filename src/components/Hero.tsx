@@ -58,14 +58,6 @@ export default function Hero() {
             <span>Открыть в Telegram</span>
             <ExternalLink className="w-4 h-4 opacity-60" />
           </a>
-
-          <Link
-            to="#list"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-all hover:-translate-y-0.5"
-          >
-            <ExternalLink className="w-5 h-5" />
-            <span>Веб-версия банка идей</span>
-          </Link>
         </div>
 
         {/* Ссылка на итоги слёта */}
